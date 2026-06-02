@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The French Window Patisserie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ======================================
+   THE FRENCH WINDOW PATISSERIE
+====================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+    135deg,
+    #fffaf7,
+    #fff1ea,
+    #fffdfc);
+
+    color:#473126;
+
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+
+    content:'';
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,196,170,0.25),
+    transparent 70%);
+
+    top:-250px;
+    right:-250px;
+
+    z-index:-1;
+}
+
+body::after{
+
+    content:'';
+
+    position:fixed;
+
+    width:650px;
+    height:650px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,223,186,0.18),
+    transparent 70%);
+
+    bottom:-250px;
+    left:-250px;
+
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    position:fixed;
+    top:0;
+    width:100%;
+
+    padding:24px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(255,255,255,0.72);
+
+    backdrop-filter:blur(16px);
+
+    border-bottom:
+    1px solid rgba(0,0,0,0.05);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:40px;
+
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+
+    color:#9b5e45;
+}
+
+.nav-links{
+
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:#5e4133;
+
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.nav-links a:hover{
+    color:#d59b72;
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:80px;
+
+    padding:150px 8% 100px;
+}
+
+.hero-text h1{
+
+    font-size:110px;
+
+    line-height:0.9;
+
+    margin-bottom:30px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#7d4b35;
+}
+
+.hero-text span{
+    color:#d59b72;
+}
+
+.hero-text p{
+
+    font-size:19px;
+
+    line-height:2;
+
+    color:#6d5245;
+
+    max-width:620px;
+}
+
+.hero-buttons{
+
+    margin-top:45px;
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-buttons a{
+
+    text-decoration:none;
+
+    padding:18px 42px;
+
+    border-radius:60px;
+
+    font-weight:700;
+
+    transition:0.4s;
+}
+
+.btn1{
+
+    background:
+    linear-gradient(
+    135deg,
+    #d59b72,
+    #f1b98f);
+
+    color:white;
+
+    box-shadow:
+    0 18px 40px rgba(213,155,114,0.35);
+}
+
+.btn2{
+
+    background:white;
+
+    color:#7d4b35;
+
+    border:
+    1px solid rgba(0,0,0,0.08);
+}
+
+.hero-buttons a:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.04);
+}
+
+.hero-image{
+
+    position:relative;
+}
+
+.hero-image img{
+
+    width:100%;
+    height:760px;
+
+    object-fit:cover;
+
+    border-radius:40px;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,0.12);
+}
+
+/* FLOATING BOX */
+
+.floating-box{
+
+    position:absolute;
+
+    bottom:30px;
+    left:-40px;
+
+    background:white;
+
+    padding:28px;
+
+    width:270px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,0.08);
+}
+
+.floating-box h3{
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#9b5e45;
+}
+
+.floating-box p{
+
+    color:#6d5245;
+
+    line-height:1.7;
+}
+
+/* SECTION */
+
+section{
+    padding:120px 8%;
+}
+
+/* TITLE */
+
+.section-title{
+
+    text-align:center;
+
+    font-size:80px;
+
+    margin-bottom:90px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#8b5b46;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:45px;
+}
+
+/* MENU CARD */
+
+.menu-card{
+
+    background:white;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    transition:0.5s;
+
+    box-shadow:
+    0 18px 45px rgba(0,0,0,0.06);
+}
+
+.menu-card:hover{
+
+    transform:
+    translateY(-15px);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,0.10);
+}
+
+.menu-card img{
+
+    width:100%;
+    height:270px;
+
+    object-fit:cover;
+}
+
+.card-content{
+
+    padding:35px;
+}
+
+.card-content h3{
+
+    font-size:38px;
+
+    margin-bottom:15px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#9b5e45;
+}
+
+.card-content p{
+
+    color:#6d5245;
+
+    line-height:1.8;
+
+    margin-bottom:28px;
+}
+
+.menu-items{
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.item{
+
+    display:flex;
+    justify-content:space-between;
+
+    padding-bottom:14px;
+
+    border-bottom:
+    1px dashed rgba(0,0,0,0.08);
+}
+
+/* EXPERIENCE */
+
+.experience{
+
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+
+    gap:70px;
+    align-items:center;
+}
+
+.experience img{
+
+    width:100%;
+
+    border-radius:35px;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,0.12);
+}
+
+.exp-content h2{
+
+    font-size:65px;
+
+    margin-bottom:25px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#9b5e45;
+}
+
+.exp-content p{
+
+    color:#6d5245;
+
+    line-height:2;
+
+    font-size:18px;
+}
+
+/* CONTACT */
+
+.contact{
+
+    margin-top:100px;
+
+    background:white;
+
+    border-radius:40px;
+
+    padding:80px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,0.06);
+
+    text-align:center;
+}
+
+.contact h2{
+
+    font-size:60px;
+
+    margin-bottom:30px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:#9b5e45;
+}
+
+.contact p{
+
+    color:#6d5245;
+
+    line-height:2;
+
+    font-size:18px;
+
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#7c6458;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    width:82px;
+    height:82px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    135deg,
+    #25D366,
+    #128C7E);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:40px;
+
+    text-decoration:none;
+
+    z-index:999;
+
+    box-shadow:
+    0 15px 40px rgba(37,211,102,0.35);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .hero,
+    .experience{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h1{
+        font-size:72px;
+    }
+
+    .section-title{
+        font-size:52px;
+    }
+
+    .floating-box{
+        left:20px;
+    }
+}
+
+@media(max-width:700px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-text h1{
+        font-size:52px;
+    }
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact{
+        padding:40px 25px;
+    }
+
+    .floating-box{
+        position:relative;
+        width:100%;
+        left:0;
+        bottom:0;
+        margin-top:20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+The French Window
+</div>
+
+<div class="nav-links">
+
+<a href="#">Home</a>
+<a href="#menu">Menu</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+French<br>
+<span>Patisserie</span>
+</h1>
+
+<p>
+Elegant Parisian café experience with handcrafted pastries,
+fresh croissants, artisan coffee and gourmet brunch delights.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn1">
+Explore Menu
+</a>
+
+<a href="tel:9766644202" class="btn2">
+Call Now
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&auto=format&fit=crop&q=80">
+
+<div class="floating-box">
+
+<h3>
+Freshly Baked
+</h3>
+
+<p>
+Croissants, pastries and handcrafted desserts baked fresh every day.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h2 class="section-title">
+Parisian Menu
+</h2>
+
+<div class="menu-grid">
+
+<!-- BREAKFAST -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Breakfast</h3>
+
+<p>
+French breakfast and brunch specials
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>French Toast</span><span>₹320</span></div>
+<div class="item"><span>Eggs Benedict</span><span>₹380</span></div>
+<div class="item"><span>Pancakes</span><span>₹340</span></div>
+<div class="item"><span>Omelette</span><span>₹280</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CROISSANTS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Croissants</h3>
+
+<p>
+Fresh buttery French croissants
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Butter Croissant</span><span>₹180</span></div>
+<div class="item"><span>Chocolate Croissant</span><span>₹220</span></div>
+<div class="item"><span>Almond Croissant</span><span>₹260</span></div>
+<div class="item"><span>Cheese Croissant</span><span>₹240</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SANDWICH -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Sandwiches</h3>
+
+<p>
+Gourmet artisan sandwiches
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Chicken Sandwich</span><span>₹340</span></div>
+<div class="item"><span>Veg Grilled Sandwich</span><span>₹290</span></div>
+<div class="item"><span>Ham & Cheese</span><span>₹380</span></div>
+<div class="item"><span>Club Sandwich</span><span>₹420</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PASTA -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Pasta</h3>
+
+<p>
+Creamy handcrafted Italian pasta
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Alfredo Pasta</span><span>₹420</span></div>
+<div class="item"><span>Arrabiata Pasta</span><span>₹390</span></div>
+<div class="item"><span>Pink Sauce Pasta</span><span>₹430</span></div>
+<div class="item"><span>Chicken Pasta</span><span>₹480</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESSERT -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Desserts</h3>
+
+<p>
+Luxury French pastries and cakes
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Cheesecake</span><span>₹340</span></div>
+<div class="item"><span>Tiramisu</span><span>₹380</span></div>
+<div class="item"><span>Chocolate Tart</span><span>₹320</span></div>
+<div class="item"><span>Macarons</span><span>₹260</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- COFFEE -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Coffee</h3>
+
+<p>
+Premium handcrafted café coffee
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Espresso</span><span>₹140</span></div>
+<div class="item"><span>Cappuccino</span><span>₹220</span></div>
+<div class="item"><span>Latte</span><span>₹240</span></div>
+<div class="item"><span>Mocha</span><span>₹260</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+<div class="experience">
+
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&auto=format&fit=crop&q=80">
+
+<div class="exp-content">
+
+<h2>
+Parisian Café Experience
+</h2>
+
+<p>
+The French Window Patisserie combines elegant French bakery aesthetics,
+artisan coffee and handcrafted pastries to create a luxurious café experience.
+</p>
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+
+<div class="contact" id="contact">
+
+<h2>
+Visit The French Window
+</h2>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+Lane Number 5, next to Malaka Spice,
+Koregaon Park, Pune, Maharashtra 411001
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+09766644202
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 The French Window Patisserie • All Rights Reserved
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/919766644202"
+target="_blank">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+</body>
+
+</html>
